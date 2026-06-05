@@ -1,0 +1,348 @@
+.navbar {
+    width: 100%;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 40px;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+/* Center Menu */
+.nav-menu {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    height: 100%;
+}
+
+.nav-menu > ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-item > a, .nav-item > span {
+    text-decoration: none;
+    color: #111827;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-item:hover > a, .nav-item:hover > span {
+    color: #2563eb;
+}
+
+/* Mega Menu Dropdown */
+.dropdown-panel {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(15px);
+    background: #ffffff;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border: 1px solid #f3f4f6;
+    border-radius: 16px;
+    padding: 32px;
+    min-width: 340px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    z-index: 1001;
+}
+
+/* Invisible bridge to prevent hover loss */
+.dropdown-panel::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+}
+
+.nav-item:hover .dropdown-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+/* Dropdown Content Styles */
+.dropdown-header {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.dropdown-header h4 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    color: #111827;
+    font-weight: 700;
+}
+
+.dropdown-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+.dropdown-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dropdown-links a {
+    text-decoration: none;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+    text-transform: none; /* override the uppercase from main nav */
+    letter-spacing: normal;
+}
+
+.dropdown-links a:hover {
+    color: #2563eb;
+    transform: translateX(4px);
+}
+
+/* Connect Wallet specific dropdown */
+.wallet-dropdown {
+    min-width: 260px;
+    padding: 24px;
+}
+
+.wallet-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #f3f4f6;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.wallet-option:last-child {
+    margin-bottom: 0;
+}
+
+.wallet-option:hover {
+    border-color: #2563eb;
+    background: #f8fafc;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.05);
+}
+
+.wallet-option img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Actions */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+}
+
+.login-btn {
+    text-decoration: none;
+    color: #111827;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.login-btn:hover {
+    color: #2563eb;
+    text-shadow: 0 0 12px rgba(37, 99, 235, 0.3);
+}
+
+.cta-btn {
+    text-decoration: none;
+    background: #2563eb;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.cta-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4); /* Glow effect */
+}
+
+/* Connect button (trigger) */
+.connect-btn-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #111827;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(17, 24, 39, 0.2);
+}
+
+.connect-btn-trigger:hover {
+    background: #000000;
+    box-shadow: 0 6px 20px rgba(17, 24, 39, 0.4); /* Glow effect */
+    transform: translateY(-1px);
+}
+
+/* Mobile Icon */
+.hamburger {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #111827;
+}
+
+/* Mobile Menu Container (for react toggle) */
+.mobile-menu {
+    display: none;
+    background: #ffffff;
+    border-bottom: 1px solid #ececec;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    padding: 24px 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-menu.open {
+    display: block;
+}
+
+.mobile-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mobile-menu a {
+    text-decoration: none;
+    color: #111827;
+    font-size: 16px;
+    font-weight: 500;
+    display: block;
+}
+
+.mobile-menu-actions {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #f3f4f6;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Make WalletConnect render fully wide on mobile menu */
+.mobile-menu-actions button {
+    width: 100%;
+}
+
+/* Large Desktop */
+@media (max-width: 1200px) {
+    .nav-container {
+        padding: 0 24px;
+    }
+
+    .nav-menu > ul {
+        gap: 20px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .nav-menu,
+    .nav-actions {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .nav-container {
+        height: 72px;
+        padding: 0 20px;
+    }
+    
+    .mobile-menu {
+        top: 72px;
+    }
+}
